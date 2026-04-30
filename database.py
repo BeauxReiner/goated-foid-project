@@ -14,5 +14,11 @@ def init_db():
             password TEXT
         )
     """)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS entries (
+            title TEXT PRIMARY KEY,
+            content TEXT
+        )
+    """)
     conn.commit()
     conn.close()

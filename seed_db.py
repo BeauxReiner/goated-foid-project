@@ -25,6 +25,10 @@ def seed_database():
         ("bob", "SecurePass456@"),
         ("charlie", "MyPassword789#"),
     ]
+    sample_entries = [
+        ("SigmaFoid", "Clavicular"),
+        ("LargeIntruder", "Me"),
+    ]
     
     try:
         for username, password in sample_users:
@@ -34,7 +38,12 @@ def seed_database():
                 (username, hashed_pw)
             )
             print(f"Created user: {username}")
-        
+        for title, content in sample_entries:
+            conn.execute(
+                "INSERT INTO entries (title, content) VALUES (?, ?)",
+                (title, content)
+            )
+            print(f"Created entry: {title}")
         conn.commit()
         print("\nDatabase seeding complete!")
     
